@@ -38,14 +38,12 @@ Here are some short high resolution videos hosted on Gfycat:
 [![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/Physical_Water_Surface_Foam.jpg)](http://gfycat.com/ParallelIckyHarpyeagle)
 
 ## Getting Started
-
-![](Physical_Water_Surface_200px_play.jpg "Physical_Water_Surface_200px_play.jpg")
-
 Watch [this short video](https://www.youtube.com/watch?v=Wwyw_Uw26DQ) to get started with Physical Water Surface. The video shows:
-
 -   How to add the water surface to an empty level
 -   How to add a mesh from the Content Browser and make it float
 -   How to change wind speed and fetch length
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Wwyw_Uw26DQ" target="_blank"><img src="https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/Physical_Water_Surface_200px_play.jpg" alt="IMAGE ALT TEXT HERE" width="200" height="113" border="10" /></a>
 
 Check out the demo maps that are included in the pack:
 
@@ -60,4 +58,6 @@ Check out the demo maps that are included in the pack:
 
 Physical Water Surface comes with a ready to use **WaterPlane Blueprint** and a **Buoyancy Component** that makes objects float. The WaterSettings Blueprint controls the look of the waves.
 
-<img src="PWS_Blueprints.png" title="Blueprints and Buoyancy Component" alt="Blueprints and Buoyancy Component" width="729" />
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/PWS_Blueprints.png) |
+|:--:| 
+| Blueprints and Buoyancy Component|
