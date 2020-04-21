@@ -194,3 +194,43 @@ The **WaterSpeed** Blueprint calculates the vertical speed of the water surface 
 | <img src="https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/WaterLocation2_large.png" width="663" /> |
 |:--:| 
 | Querying the location of a point on the water surface |
+
+### Hiding water inside of boats
+
+If no special measures are taken, water will also appear inside of boats. The water material of Physical Water Surface is set to Blend Mode *Masked*, and is already prepared in such a way that water **can be easily masked inside of floating objects**.
+
+This method makes use of [Mesh Distance Fields](https://docs.unrealengine.com/en-US/Engine/Rendering/LightingAndShadows/MeshDistanceFields). Specifically, we use the the fact that the DistanceToNearestSurface material node returns a negative distance inside of a mesh. The water material detects this and masks the water accordingly. To see this effect in action, have a look at the Map **MaskedWater** that comes with Physical Water Surface. After enabling Mesh Distance Fields, you should see that the water inside the boat disappears. The image on the left shows how the effect looks like.
+
+To make use of Mesh Distance Fields, you need to enable the option "Generate Mesh Distance Fields" the Project Settings first. See [here for a guide how to do this.](https://docs.unrealengine.com/en-US/Engine/Rendering/LightingAndShadows/MeshDistanceFields#EnablingDistanceFields)
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/MaskedWater.jpg) |
+|:--:| 
+| Water is hidden inside of a boat |
+
+Here is a step by step guide how to mask out water inside of boats:
+
+1. Enable **Generate Mesh Distance Fields** in the Project Settings, then restart the Editor.
+
+2. You need to **create another mesh** that has the same size as the boat, but that is *not* hollow. This mesh will be used to generate the Mesh Distance Fields. The image below shows the example meshes that come with Physical Water Surface. The boat on the left is not hollow, **all water inside this mesh will be masked**. The mesh on the right is the one that will be visible.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/BoatMeshes.jpg) |
+|:--:| 
+| Distance Field Replacement Mesh (left) and visible mesh (right) |
+
+3. In the Details Panel of the original boat mesh, choose the boat mesh that is *not* hollow as **Distance Field Replacement Mesh**. The image below shows the setup.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/ReplacementMesh.png) |
+|:--:| 
+| Selecting a Distance Field Replacement Mesh that is not hollow |
+
+4. Make sure that **Affect Distance Field Lighting** is enabled on the boat. You can disable this option on all other StaticMeshes to improve performance.
+
+5. Use the **Show → Visualize → Mesh Distance Fields** option in the Viewport to check that the boat does not appear to be hollow. The image below shows how the Mesh Distance Fields should look like.
+
+After completing these steps, the water inside of the boat will be masked out automatically by the water material.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/MeshDistanceFields.jpg) |
+|:--:| 
+| Mesh Distance Fields of a boat |
+
+In some cases it is possible that some water is still visible inside the boat, especially if the hull of the boat is very thin. This happens when the resolution of the Global Distance Field is not fine enough to capture the hull of the ship accurately. If you have this problem, you can try to use the console command r.AOGlobalDFResolution to increase the Global Distance Field Resolution ([see here](https://forums.unrealengine.com/development-discussion/rendering/91831-distance-field-resolution-change-not-working)).
