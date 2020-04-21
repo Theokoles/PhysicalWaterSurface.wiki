@@ -183,8 +183,14 @@ The **SteerableBoat** map that is included with Physical Water Surface shows how
 
 ### Querying The Wave Height From Blueprint
 
-If you turn to the right in the DemoMap, you will discover three small Blueprints floating in the water. These are example Blueprints that show you how to query the height and speed of the water surface. <img src="WaterLocation2.png" title="fig:Querying the location of a point on the water surface" alt="Querying the location of a point on the water surface" width="479" /> The **WaterLocation** Blueprint shows how to query the location of a point on the water surface, given the coordinates (X,Y) of the initial position. Just call the function **Calculate Delta Only** of the WaterSettings Blueprint with (X,Y) as input, and the 3D delta vector with the shift is returned. If you also need the normal vector calculated, call the function **Calculate Delta Normal** instead.
+If you turn to the right in the DemoMap, you will discover three small Blueprints floating in the water. These are example Blueprints that show you how to query the height and speed of the water surface.
+
+The **WaterLocation** Blueprint shows how to query the location of a point on the water surface, given the coordinates (X,Y) of the initial position. Just call the function **Calculate Delta Only** of the WaterSettings Blueprint with (X,Y) as input, and the 3D delta vector with the shift is returned. If you also need the normal vector calculated, call the function **Calculate Delta Normal** instead.
 
 The **WaterHeight** blueprint calculates the wave height at a fixed point (X,Y). In this case, it is necessary to store the Delta value from the last tick in a variable.
 
 The **WaterSpeed** Blueprint calculates the vertical speed of the water surface at a point (X,Y) and displays an arrow proportional to the speed.
+
+| <img src="https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/WaterLocation2_large.png" width="663" /> |
+|:--:| 
+| Querying the location of a point on the water surface |
