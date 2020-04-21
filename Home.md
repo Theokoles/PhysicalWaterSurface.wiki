@@ -234,3 +234,21 @@ After completing these steps, the water inside of the boat will be masked out au
 | Mesh Distance Fields of a boat |
 
 In some cases it is possible that some water is still visible inside the boat, especially if the hull of the boat is very thin. This happens when the resolution of the Global Distance Field is not fine enough to capture the hull of the ship accurately. If you have this problem, you can try to use the console command r.AOGlobalDFResolution to increase the Global Distance Field Resolution ([see here](https://forums.unrealengine.com/development-discussion/rendering/91831-distance-field-resolution-change-not-working)).
+
+### Network Replication
+
+This section provides a guideline how to implement Network Replication with Physical Water Surface. The water material already comes with a Material Parameter **TimeOffset** which is needed for Network Replication of the water motion. Several users of Physical Water Surface have successfully used Network Replication in their projects.
+
+**Wave Parameters** are material parameters that are written to a Material Parameter Collection, and are read by the water material. These parameters are constant (unless a sea state transition is going on), so normally they are just written once to the Material Parameter Collection On Begin Play.
+
+The state of the water motion (World Position Offset of the water material) depends on the Wave Parameters and on the time. To be precise, on the time output of the **Time** node in the GerstnerWaveCum Material Function. For buoyancy, the Gerstner equations are evaluated also in Blueprint, using the time from the **Get Game Time in Seconds** Blueprint node. When the game is running, this node outputs the same time as the **Time** material node, so water motion and buoyancy are synchronized.
+
+To replicate the water motion, we need to make sure that all clients use the same Time value in the GerstnerWaveCum Material Function. To make this happen, the GerstnerWaveCum Material function contains a Material Parameter **TimeOffset** (that defaults to 0) which is added to the output of the **Time** node. When the game starts, you need to calculate the offset between server time and client time and write the difference to the Material Parameter TimeOffset (in the Material Parameter Collection **WaveParameters**). From time to time you should recalculate the time offset and update the TimeOffset parameter, to make sure that there is no time drift.
+
+If you use Buoyancy, a good strategy is to calculate the motion of floating objects on the server, this way it is ensured that the motion is identical on all clients.
+
+### Compatibility with Orbit Weather and Seasons
+
+I've collaborated with the developer of [Orbit Weather and Seasons](https://www.unrealengine.com/marketplace/orbit-weather-and-seasons) to make his weather system and Physical Water Surface compatible. With this compatibility, changing the cloud density will automatically also trigger a sea state transition if you use both systems together.
+
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/dCfl4UYgjII/0.jpg)](http://www.youtube.com/watchv=dCfl4UYgjII)
