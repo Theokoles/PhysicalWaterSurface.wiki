@@ -60,4 +60,131 @@ Physical Water Surface comes with a ready to use **WaterPlane Blueprint** and a 
 
 | ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/PWS_Blueprints.png) |
 |:--:| 
-| Blueprints and Buoyancy Component|
+| Blueprints and Buoyancy Component |
+
+### How To Add Water To A Map
+First, add a **WaterSettings** Blueprint to your level. This Blueprint manages the database of wave spectra and automatically writes the material parameters to the water material. You always need exactly one WaterSettings Blueprint in your level.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/WaterSettings3.png) |
+|:--:| 
+| WaterSettings Blueprint Details Panel |
+
+Next, add one or multiple **WaterPlane** Blueprints. You now have a working water surface! If you started with the default empty level, you should also add a SkyLight and a **PostProcessVolume** with FXAA enabled and Unbound set to true. If you are using 4.14 or higher, you need to manually select FXAA under **Project Settings** → **Rendering** → **Anti-Aliasing Method**.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/WaterPlane.png) |
+|:--:| 
+| WaterPlane Blueprint Details Panel |
+
+By default, the sea state is set to a **Wind Speed** of 10 m/s and a [**Fetch Length**](https://en.wikipedia.org/wiki/Fetch_%28geography%29) of 50 km. To change the sea state, just select different values in the Details panel of the WaterSettings Blueprint. Of course, you can also change these values from another Blueprint.
+
+If the **Follow Camera** option in the WaterPlane Blueprint Details panel is set to true, the WaterPlane is automatically translated and scaled to create the impression of an infinite ocean. If you are creating a lake it's better to turn this option off and to create a custom water plane mesh with exactly the right size. If you enable this option, it's a good idea to check in Wireframe view mode if the automated scaling of the water plane works as intended.
+
+Physical Water Surface comes with three different Material Instances that derive from the Water material:
+
+-   **WaterInstance**
+-   **WaterInstanceShiny**
+-   **WaterInstanceAlternative**
+
+To change the water material, select a different Material Instance in the Details panel of the WaterPlane Blueprint in your level. To tweak the look of the water surface, change the parameters of the Material Instance. 
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/PWS_Materials.png) |
+|:--:| 
+| Water Material and Material Instances |
+
+### Lighting The Water Surface
+
+The look of the water surface is heavily influenced by the surroundings, be it a sky sphere for an infinite ocean or the adjacent landscape of a lake. This is particularly true if you have a very reflective water material. In most of my demo videos there ist just a sky sphere and no other surrounding geometry, so I enabled the foam texture and the detail normal map to make the water surface look more interesting. A different approach is to make the water surface more reflective and to add [Reflection Capture Actors](https://docs.unrealengine.com/latest/INT/Resources/Showcases/Reflections/#reflectioncaptureactors) and have the look of the water be dominated by reflections. A good example for this water look is the Vehicle Game example from Epic (see also the tutorial below).
+
+To get started with lighting, check out the demo Maps that are included. Here's the basic lighting setup that is used:
+
+-   Use the **Sky Sphere** and **Light Source** from the Default empty map.
+-   Change the Sun Brightness and the rotation of the directional Light Source to your liking.
+-   Add a **Sky Light** with Source Type **SLS Captured Scene**. This will light the water surface and the floating objects from all directions.
+-   Add a **Lightmass Importance Volume** and scale it up, for example by factor 50. In the Viewport, use the **Show** → **Vizualize** → **Volume Lighting Samples** option to make sure you have more than one sample in the volume. Lighting Samples usually are created in great number only above static surfaces, but the water surface is set to movable because of the Infinite Ocean System. When we make the Lightmass Importance Volume large enough, the engine will create some Lighting Samples scattered in the Volume. These are enough to light objects that are floating on the surface, even outside the bounds of the Volume.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/300px-WaterLighting.png) |
+|:--:| 
+| Basic Lighting Setup |
+
+### Making An Object Float With The Buoyancy Component
+
+Buoyancy is implemented as a [Blueprint Component](https://docs.unrealengine.com/latest/INT/Engine/Blueprints/UserGuide/Components/) that can be added to any Static or Skeletal Mesh. To use it, follow these steps:
+
+1.  Set the Mobility of the Mesh to **Movable**. Dont skip this step!
+2.  Click the **Add Component** button in the Details panel of your mesh and select the **Buoyancy Component**. The Buoycancy Component will appear in the Details panel.
+3.  Click the Buoyancy Component in the Details panel and choose a **Buoyancy Mode**: **Single Points**, **Auto Points** and **Manual Points** are available. If you're using **Auto Points**, you can use the additional settings below to tweak the buoyancy motion.
+4.  Hit **Play** to view the Buoyancy in action. If you click Simulate, the floating objects and the water surface will appear to be out of sync because the time nodes in the material and in Blueprint give different values in this case.
+
+In **SinglePoint Mode**, the floating object will be fixed to a single point on the water surface. The translation and rotation of the object are directly taken from the output of the Gerstner equations, so all the other settings on the Buyancy Component have no effect. As a result, the object will just move with the water surface and rotate according to the local normal vector of the point on the water surface where it is located. This buoyancy mode is relatively cheap to calculate because the Gerstner equations need only to be evaluated at one point for each tick. However, the motion of the object will only be realistic for small objects, for example leaves or rubber ducks floating on the surface. For large objects like boats, you should use AutoPoints mode.
+
+In **AutoPoints** mode, a [Physics Simulation](https://docs.unrealengine.com/latest/INT/Engine/Physics/) is performed. The buyant force on a number of points on the object is calculated and applied. The magnitude of the buoyant force depends on the depth of immersion of each point. The counteracting force is gravity that is automatically applied by the engine. The Buoyancy Component will automatically generate the coordinates for the points in **rectangular** or **elliptical** shape, taking into account the dimensions of the object. With the N **Points X** and **N Points Y** you can control the number of points that are generated. In elliptical mode, **N Points X** is the number of points in radial direction and **N Points Y** is the number of points in tangential direction. The buoyant force is scaled so that at a certain depth of immersion, an equilibrium exists. You can change how deep an object is submerged with the **Float Factor** parameter.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/BuoyancyComponent2.png) |
+|:--:| 
+| Buoyancy Component settings for a cube |
+
+In the image on the right you can see the Buoyancy settings used for the large floating cubes in the [DemoMap](http://gfycat.com/ReliableWarlikeGull) that is included in the Physical Water Surface package. Rectangular Buoyancy Mode is obviously a good choice for cubes. Setting the number of points in X and Y direction to two will generate four points at the corners of the box.
+
+To check the location of the calculated points, you can enable the **Draw Debug** option. In this mode, a small sphere is drawn at the coordinates of each points, and the length of the vertical arrows is proportional to the buoyant force. Use this mode to make sure that the number and shape of the generated points is as intended.
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/BuoyancyVisualization.png) |
+|:--:| 
+| Buoyant Force Debug Visualization on a Boat |
+
+If you set up Buoyancy for large objects that need to move in a certain way, you will probably need to tweak the parameters a bit to get the desired result. As an example, have a look at the parameters used for the boat in the DemoMap. With the **PointsScale** parameter (by default set to 0.8) you can scale the coordinates of the generated points inwards so that no points are located directly at the bounds of the object. This is usually desirable.
+
+For the cubes, we have generated only four points. With PointsScale set to 1, these four points would be located exactly at the corners of the cube. This way, the buoyant force that exists at the center of the cube would be neglected completely. By scaling the points inwards a bit, we move them closer to the center. The hull of boats is usually bent, and with **PointsScale** set to 1 the outmost generated points would end up outside of the hull, where no buoyant force exists. It may also be necessary to adjust the **Linear Damping** and **Angular Damping** parameters, especially of you're dealing with very large or very small objects.
+
+**Make sure to enable the [Nativize Blueprint Assets](https://docs.unrealengine.com/latest/INT/Engine/Blueprints/TechnicalGuide/NativizingBlueprints/) option that converts all Blueprints to C++. If you get an error while packaging, [please read this answer](https://wiki.unrealengine.com/index.php?title=Physical_Water_Surface#I_get_an_error_when_packaging_with_the_Nativize_Blueprint_Assets_option_enabled)**
+
+The Buoyancy calculations are done in Blueprint on the CPU, so it is important to [keep an eye on CPU performance](https://www.unrealengine.com/blog/how-to-improve-game-thread-cpu-performance). You can use the **N Points Per Frame** and **N Frames Pause** parameters on the Buoyancy Component to improve performance. With the **N Points Per Frame** parameter you can limit the number of points that are updated each tick with the Gerstner equations. For the remaining points, the depth is updated with linear extrapolation from the last known values, which is much cheaper to calculate. To update all points each Tick with Gerstner equations, set **N Points Per Frame** to (N Points X) \* (N Points Y). With **N Frames Pause** set to 1, Gerstner calculations will only be performed every other Tick, if you set it to 2 only every third Tick and so on. To disable the pausing, set **N Frames Pause** to 0.
+
+ **Manual Points** mode allows to manually define the points used for buoyancy calculation. The automatically created points in Auto Points Mode are always generated in a plane. This prevents the floating object from flipping upside down in most cases. However, sometimes you want an object to rotate freely, for example a floating box that is smashed around by the waves.
+
+| <img src="https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/ManualPoints.png" width="364" /> |
+|:--:| 
+| Points in 3D space defined with Manual Points mode |
+
+In **Manual Points** Buoyancy mode you can define the coordinates of the points that are used for the buoyancy calculation yourself. You can set the values in the Details panel, or from another Blueprint. Enter the coordinates in local object space. For an example, have a look at the demo map **ManualPoints** that is included with Physical Water Surface.
+
+### Seamless Sea State Transitions
+
+Physical Water Surface can do **seamless sea state changes**. This means that while the game is running, the wave parameters are manipulated in such a way that a seamless transition to a new sea state (defined by a new wind speed, new fetch length and new wind direction) is achieved in a given time. Watch this video to get an impression how the transitions look like:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=wI-bdmQCFN8" target="_blank"><img src="http://img.youtube.com/vi/wI-bdmQCFN8/0.jpg" width="240" height="180" border="10" /></a>
+
+The map that was used to create this video is included with Physical Water Surface, it is named **SeaStateTransitionsDemo**. Have a look in the Blueprint **BP\_TransitionsDemo** in this map to see how the sea state transitions are triggered. The map **WindDirectionTransition** shows how to trigger a wind direction transition (See the **BP\_WindDirectionDemo** Blueprint for details).
+
+To trigger a sea state transition, call the **ChangeSeaState** function of the WaterSettings Blueprint. The input arguments are:
+
+-   New Wind Speed (in m/s)
+-   New Fetch Length (in km)
+-   New Wind Direction (in degrees)
+-   Transition Time (in seconds)
+-   Transition Quality
+
+| ![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/ChangeSeaState2.png) |
+|:--:| 
+| Triggering a seamless sea state transition |
+
+If the new values for wind speed and fetch length are very different, it is advisable to to get there with multiple small steps, meaning multiple consecutive calls to the **ChangeSeaState** function that each change the sea state just a bit. This way the transition will look more natural because the algorithm only needs to figure out a good transition for values that are not too different.
+
+The minimum **TransitionTime** that should be used depends on how much wind speed and fetch length are changing. As you can see in the video above, in some cases 10 seconds are enough to get a nice-looking transition. However if you can, you should use higher values to make the transition look more natural. If you change the Wind Direction by a large amount, make sure that the Transition Time is long enough.
+
+With Update 4 of Physical Water Surface, the performance of sea state transitions was improved. If you need to improve the performance further, you can select a lower **Transition Quality**. If you use a lower quality setting, the transition calculation will run at a lower frame rate than the game. When using a lower quality, you might see a judder in the water motion during the transition.
+
+If you want to delay execution of the subsequent code until the transition has finished, add a delay node after the Change Sea State node.
+
+### Setting Up A Player Controlled Boat
+
+The **SteerableBoat** map that is included with Physical Water Surface shows how to set up a player controlled boat. The boat is controlled with the WASD keys, the space bar can be used to jump out of the water. The boat can interact with other objects that have **simulate physics** and **collision** enabled. Everything is set up in the **PawnBoat** Blueprint. You can use this Blueprint as a starting point for your player controlled boat. Never try to set the location or rotation of the boat directly. Instead, use the **Add Force/Torque/Impulse at Location** Blueprint nodes.
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=80B0-GpPV2s" target="_blank"><img src="http://img.youtube.com/vi/80B0-GpPV2s/0.jpg" width="240" height="180" border="10" /></a>
+
+### Querying The Wave Height From Blueprint
+
+If you turn to the right in the DemoMap, you will discover three small Blueprints floating in the water. These are example Blueprints that show you how to query the height and speed of the water surface. <img src="WaterLocation2.png" title="fig:Querying the location of a point on the water surface" alt="Querying the location of a point on the water surface" width="479" /> The **WaterLocation** Blueprint shows how to query the location of a point on the water surface, given the coordinates (X,Y) of the initial position. Just call the function **Calculate Delta Only** of the WaterSettings Blueprint with (X,Y) as input, and the 3D delta vector with the shift is returned. If you also need the normal vector calculated, call the function **Calculate Delta Normal** instead.
+
+The **WaterHeight** blueprint calculates the wave height at a fixed point (X,Y). In this case, it is necessary to store the Delta value from the last tick in a variable.
+
+The **WaterSpeed** Blueprint calculates the vertical speed of the water surface at a point (X,Y) and displays an arrow proportional to the speed.
