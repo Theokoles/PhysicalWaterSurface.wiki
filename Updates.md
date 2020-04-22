@@ -64,7 +64,7 @@ The WaterPlane Blueprint that comes with Physical Water Surface now supports Nav
 - Buoyancy Blueprint: Debug visualization doesn't show an arrow pointing down any more when a point is above the water surface
 - Buoyancy Blueprint: Fixed a bug that caused an error message in the output log each frame
 
-###Improvements
+### Improvements
 
 - Performance improvements of Buoyancy Component Blueprint
 - Improved steering when going backwards with the player controlled boat in the example map SteerableBoat
