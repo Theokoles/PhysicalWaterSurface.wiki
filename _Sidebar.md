@@ -18,3 +18,8 @@
 * [Tutorials](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Tutorials)
   * [Improving an existing water material with Physical Water Surface](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Tutorials#improving-an-existing-water-material-with-physical-water-surface)
 * [Frequently Asked Questions](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Frequently-Asked-Questions)
+* [Updates](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Updates)
+  * [Update 1](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Updates#update-1-june-21-2016)
+  * [Update 2](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Updates#update-2-february-7-2017)
+  * [Update 3](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Updates#update-3-february-9-2018)
+  * [Update 4](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Updates#update-4-april-5-2018)
