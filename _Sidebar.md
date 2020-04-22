@@ -10,11 +10,11 @@
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#hiding-water-inside-of-boats">Hiding water inside of boats</a>
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#network-replication">Network Replication</a>
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#compatibility-with-orbit-weather-and-seasons">Compatibility with Orbit Weather and Seasons</a>
-
 * [Blueprint Documentation](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Blueprint-Documentation)
-
+  * [WaterSettings Blueprint](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Blueprint-Documentation#watersettings-blueprint)
+  * [WaterPlane Blueprint](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Blueprint-Documentation#waterplane-blueprint)
+  * [Buoyancy Component Blueprint](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Blueprint-Documentation#buoyancy-component-blueprint)
 * [Material Documentation](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Material-Documentation)
-
 * [Tutorials](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Tutorials)
-
+  * [Improving an existing water material with Physical Water Surface](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Tutorials#improving-an-existing-water-material-with-physical-water-surface)
 * [Frequently Asked Questions](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Frequently-Asked-Questions)
