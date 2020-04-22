@@ -1,8 +1,8 @@
-[Overview](https://github.com/Theokoles/PhysicalWaterSurface/wiki)  
-[Video Gallery](https://github.com/Theokoles/PhysicalWaterSurface/wiki#video-gallery)  
-<a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#getting-started">Getting Started</a>  
-* <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#how-to-add-water-to-a-map">How To Add Water To A Map</a>
-* <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#lighting-the-water-surface">Lighting The Water Surface</a>
+* [Overview](https://github.com/Theokoles/PhysicalWaterSurface/wiki)
+* [Video Gallery](https://github.com/Theokoles/PhysicalWaterSurface/wiki#video-gallery)
+* <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#getting-started">Getting Started</a>
+  * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#how-to-add-water-to-a-map">How To Add Water To A Map</a>
+  * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#lighting-the-water-surface">Lighting The Water Surface</a>
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#making-an-object-float-with-the-buoyancy-component">Making An Object Float With The Buoyancy Component</a>
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#seamless-sea-state-transitions">Seamless Sea State Transitions</a>
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#setting-up-a-player-controlled-boat">Setting Up A Player Controlled Boat</a>
