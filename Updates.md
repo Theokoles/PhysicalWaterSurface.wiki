@@ -127,3 +127,13 @@ The three Blueprints WaterHeight, WaterLocation and WaterSpeed (that demonstr
 ### Water Plane Collision Settings
 
 The collision settings of the WaterPlane Blueprint have been adjusted. Collision responses are now disabled for everything except Vehicle (otherwise Nav Mesh doesn't build on the water surface). This prevents problems in some cases, for example when a ThirdPersonCharacter was placed in the map the old collision setting caused problems.
+
+# Update 5: April 15, 2018
+
+### Prevented "changes to source content files detected" message
+
+After adding Physical Water Surface to a project, a little message appeared in UE4 in the bottom right corner of the screen saying "3 changes to source content files have been detected...". The correct button to click here was "Don't Import" (which was somewhat counterintuitive). Clicking the "Import" button would result in Physical Water Surface not working correctly in some cases. This update prevents the message from appearing at all.
+
+### Enabled Auto-Exposure
+
+This gives a more consistent look between all Engine versions.
