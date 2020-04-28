@@ -251,4 +251,18 @@ If you use Buoyancy, a good strategy is to calculate the motion of floating obje
 
 I've collaborated with the developer of [Orbit Weather and Seasons](https://www.unrealengine.com/marketplace/orbit-weather-and-seasons) to make his weather system and Physical Water Surface compatible. With this compatibility, changing the cloud density will automatically also trigger a sea state transition if you use both systems together.
 
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/dCfl4UYgjII/0.jpg)](http://www.youtube.com/watchv=dCfl4UYgjII)
+After adding **Orbit Weather and Seasons** and **Physical Water Surface** to your project, open the **BP_Orbit Blueprint** (located in Game/Orbit/Blueprints) and look for the code in the comment box titled **Physical Ocean Surface Compatibility** (it is connected to the EventTick node). The screenshot below shows the code was prepared to link Orbit Weather and Seasons and Physical Water Surface.
+
+| [![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/Compatibility_1.png)](https://raw.githubusercontent.com/Theokoles/PhysicalWaterSurface/master/img/Compatibility_1.png) |
+|:--:| 
+| This Blueprint connects Orbit Weather and Seasons and Physical Water Surface (click to enlarge) |
+
+Modify the Blueprint as shown in the screenshot below. You need to add a Node **Get All Actors of Class WaterSettings** ans a **Cast to WaterSettings** node. Then add three ChangeSeaState nodes and enter different values for **Wind Speed** and **Fetch Length**.
+
+| [![](https://github.com/Theokoles/PhysicalWaterSurface/blob/master/img/Compatibility_2.png)](https://raw.githubusercontent.com/Theokoles/PhysicalWaterSurface/master/img/Compatibility_2.png) |
+|:--:| 
+| This Blueprint connects Orbit Weather and Seasons and Physical Water Surface (click to enlarge) |
+
+After modifying the Blueprint, open the level **PWS+OrbitExampleMap** (located in Game/Orbit/Maps). Add a WaterSettings Blueprint from Physical Water Surface to the level. Then delete the actor **REPLACEWITHWATERPLANE** and add a WaterPlane actor from PhysicalWater Surface at the same Z location (Z = -22990). Next, set the **ChangeSeaStateWithCloudDensity?** of the BP_Orbit Blueprint to true. Now the cloud density will automatically also trigger a sea state transition, as shown in the following video:
+
+[![](http://img.youtube.com/vi/dCfl4UYgjII/0.jpg)](https://www.youtube.com/watch?v=dCfl4UYgjII)
