@@ -1,6 +1,6 @@
 # Initial Release: May 11, 2016
 
-# Update 1: June 21, 2016
+# [Update 1: June 21, 2016](https://forums.unrealengine.com/showthread.php?110442-Physical-Water-Surface&p=554383&viewfull=1#post554383)
 
 ### Fixed Problem: Water Surface looks noisy/shimmering far away
 
@@ -32,7 +32,7 @@ The automatically created points in Auto Points Mode are always generated in a p
 |:--:| 
 | Manual definition of Buoyancy Points |
 
-# Update 2: February 7, 2017
+# [Update 2: February 7, 2017](https://forums.unrealengine.com/showthread.php?110442-Physical-Water-Surface&p=662702&viewfull=1#post662702)
 
 ### Seamless Sea State Transitions
 
@@ -72,13 +72,13 @@ The WaterPlane Blueprint that comes with Physical Water Surface now supports Nav
 - Increased default movement speed of detail normals to make the water look more fluid
 - Wave parameters have been updated to be more random, resulting in a more natural water motion
 
-# Update 3: February 9, 2018
+# [Update 3: February 9, 2018](https://forums.unrealengine.com/unreal-engine/marketplace/82554-physical-water-surface?p=1426046#post1426046)
 
 ### Bugfix for the Buoyancy Blueprint
 
 This update fixes the following bug: When the water plane was placed at a height different from Z=0, it could occur that the floating objects wrongly received a large vertical acceleration during the first tick of the game and were sent flying upwards into the sky. Now, the Buoyancy Blueprint performs a special check to make sure this does not happen any more.
 
-# Update 4: April 5, 2018
+# [Update 4: April 5, 2018](https://forums.unrealengine.com/unreal-engine/marketplace/82554-physical-water-surface?p=1456498#post1456498)
 
 ### Performance Improvements
 
@@ -128,12 +128,12 @@ The three Blueprints WaterHeight, WaterLocation and WaterSpeed (that demonstr
 
 The collision settings of the WaterPlane Blueprint have been adjusted. Collision responses are now disabled for everything except Vehicle (otherwise Nav Mesh doesn't build on the water surface). This prevents problems in some cases, for example when a ThirdPersonCharacter was placed in the map the old collision setting caused problems.
 
-# Update 5: April 15, 2018
+# [Update 5: April 18, 2018](https://forums.unrealengine.com/unreal-engine/marketplace/82554-physical-water-surface?p=1609503#post1609503)
 
-### Prevented "changes to source content files detected" message
+### Fixed a possible problem when adding Physical Water Surface to projects
 
-After adding Physical Water Surface to a project, a little message appeared in UE4 in the bottom right corner of the screen saying "3 changes to source content files have been detected...". The correct button to click here was "Don't Import" (which was somewhat counterintuitive). Clicking the "Import" button would result in Physical Water Surface not working correctly in some cases. This update prevents the message from appearing at all.
+After Physical Water Surface was added to a project, a message titled "3 changes to source content files have been detected..." appeared in certain engine versions. Clicking the wrong option here could result in unexpected behavior and Physical Water Surface not working correctly (counterintuitively the correct button to click was "Don't Import"). This update prevents the message from appearing, making the process of adding Physical Water Surface to a project free of obstacles.
 
-### Enabled Auto-Exposure
+### Uniform default brightness for all engine versions
 
-This gives a more consistent look between all Engine versions.
+Physical Water Surface has been developed in 4.10 and was originally released with manual settings for "Min Brightness" and "Max Brightness" in the AutoExposure section of the PostProcessVolume. In newer engine versions this resulted in the water surface appearing too dark by default. With this update the manual Min/Max Brightness settings were disabled, resulting in a similar brightness in all engine versions.
