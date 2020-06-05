@@ -1,6 +1,6 @@
 ### Which engine versions are compatible?
 
-Currently Physical Water Surface is developed in 4.10 and has been tested successfully with versions 4.10 to 4.24. If you are using 4.14 or higher, please make sure to read the information about Temporal AA below. If your water plane is gray after updating to 4.17 you can read below how to fix it.
+Currently Physical Water Surface is developed in 4.10 and has been tested successfully with versions listed on the [Marketplace page](https://www.unrealengine.com/marketplace/en-US/product/physical-water-surface). If you are using 4.14 or higher, please make sure to read the information about Temporal AA below. If your water plane is gray after updating to 4.17 you can read below how to fix it.
 
 ### The water surface looks blurry when I use Temporal AA
 
