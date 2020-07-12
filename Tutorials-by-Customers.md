@@ -1,5 +1,5 @@
 # Tutorials by Scorpion Venom Studio Games
-[Scorpion Venom Studio Games](https://www.youtube.com/c/ScorpionVenomStudioGames) has produced some great tutorials that show hot to use Physical Water Surface.
+[Scorpion Venom Studio Games](https://www.youtube.com/c/ScorpionVenomStudioGames) has produced some great tutorials that show how to use Physical Water Surface.
 
 ### How to set up physical water surfaces in Unreal Engine 4:
 [![](http://img.youtube.com/vi/wLQ9QSJfQsg/0.jpg)](http://www.youtube.com/watch?v=wLQ9QSJfQsg)
