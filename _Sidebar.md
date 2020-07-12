@@ -1,5 +1,6 @@
 * [Overview](https://github.com/Theokoles/PhysicalWaterSurface/wiki)
 * [Video Gallery](https://github.com/Theokoles/PhysicalWaterSurface/wiki#video-gallery)
+* [Customer Projects Gallery](https://github.com/Theokoles/PhysicalWaterSurface/wiki/Customer-Projects-Gallery)
 * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#getting-started">Getting Started</a>
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#how-to-add-water-to-a-map">How To Add Water To A Map</a>
   * <a href="https://github.com/Theokoles/PhysicalWaterSurface/wiki#lighting-the-water-surface">Lighting The Water Surface</a>
